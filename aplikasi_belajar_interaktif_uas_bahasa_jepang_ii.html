@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pusat Belajar Interaktif UAS Bahasa Jepang II</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        outfit: ['Outfit', 'sans-serif'],
+                        jakarta: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        japanRed: '#dc2626',
+                        japanCrimson: '#991b1b',
+                        darkNavy: '#0f172a',
+                        cardDark: '#1e293b',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        .japanese-font {
+            font-family: "MS Mincho", "Hiragino Mincho ProN", "serif";
+        }
+        .slide-transition {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #dc2626;
+        }
+    </style>
+</head>
+<body class="min-height-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- HEADER NAVBAR -->
+    <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-japanRed text-white p-2.5 rounded-xl shadow-lg shadow-red-900/30">
+                    <i class="fa-solid fa-torii-gate text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-outfit font-bold text-xl text-white tracking-wide">UAS BAHASA JEPANG II</h1>
+                    <p class="text-xs text-slate-400">Pusat Belajar & Simulasi Ujian Komprehensif (Pel 10, 11, 12)</p>
+                </div>
+            </div>
+            
+            <!-- Tab Navigation Buttons -->
+            <nav class="flex bg-slate-950 p-1.5 rounded-xl border border-slate-800 w-full sm:w-auto overflow-x-auto">
+                <button onclick="switchTab('materi')" id="btn-materi" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-300 bg-japanRed text-white">
+                    <i class="fa-solid fa-book-open"></i> Slide Materi
+                </button>
+                <button onclick="switchTab('simulasi')" id="btn-simulasi" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-300 text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-pen-to-square"></i> Simulasi Ujian
+                </button>
+                <button onclick="switchTab('referensi')" id="btn-referensi" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-300 text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-circle-info"></i> Ringkasan Aturan
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full">
+        
+        <!-- ============================================== -->
+        <!-- TAB 1: INTERACTIVE SLIDES (Pusat Materi)       -->
+        <!-- ============================================== -->
+        <div id="tab-materi" class="block space-y-6">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl relative overflow-hidden">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-800 pb-4 mb-6 gap-4">
+                    <div>
+                        <span class="text-xs font-bold text-japanRed uppercase tracking-wider bg-red-950 px-2.5 py-1 rounded-md border border-red-900/40">Presentasi Kuliah</span>
+                        <h2 class="text-2xl font-outfit font-bold text-white mt-1">Slide Pembelajaran Interaktif</h2>
+                    </div>
+                    <!-- Quick Lecture Selector -->
+                    <div class="flex gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
+                        <button onclick="jumpToSlide(1)" class="px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-300 hover:bg-slate-800 transition-all">Pelajaran 10</button>
+                        <button onclick="jumpToSlide(4)" class="px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-300 hover:bg-slate-800 transition-all">Pelajaran 11</button>
+                        <button onclick="jumpToSlide(8)" class="px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-300 hover:bg-slate-800 transition-all">Pelajaran 12</button>
+                    </div>
+                </div>
+
+                <!-- Slide Frame Window (Standardized Ratio) -->
+                <div class="relative bg-slate-950 border border-slate-800 rounded-xl overflow-hidden min-h-[460px] md:min-h-[500px] flex items-center justify-center">
+                    
+                    <!-- Slide 1: Welcome & Intro Pelajaran 10 -->
+                    <div id="slide-item-1" class="slide-content p-6 md:p-12 w-full h-full flex flex-col justify-between absolute inset-0 slide-transition opacity-100 z-10">
+                        <div class="flex justify-between items-center text-xs text-slate-500">
+                            <span>Materi: Bahasa Jepang II pel 10.pptx</span>
+                            <span>Slide 1 / 11</span>
+                        </div>
+                        <div class="my-auto space-y-4">
+                            <h3 class="text-japanRed font-outfit font-extrabold text-3xl md:text-5xl uppercase">だいじっか (Pelajaran 10)</h3>
+                            <h4 class="text-xl md:text-2xl font-semibold text-white">Predikat Adjektiva & Pembagian Kata Sifat</h4>
+                            <p class="text-slate-400 max-w-2xl leading-relaxed text-sm md:text-base">
+                                Memahami pembagian kelas kata sifat dalam bahasa Jepang (kata sifat <strong class="text-white">-i</strong> dan kata sifat <strong class="text-white">-na</strong>), perubahan ke bentuk negatif, serta cara menggabungkannya langsung dengan kata benda.
+                            </p>
+                        </div>
+                        <div class="bg-slate-900/50 p-3.5 rounded-lg border border-slate-800/80 text-xs text-slate-400">
+                            <strong>Pokok Bahasan Utama:</strong> Predikat Kata Sifat, Konjungsi (<i>ga</i> &amp; <i>soshite</i>), Kata Tanya <i>dou</i> &amp; <i>donna</i>, Adverbia <i>totemo</i> &amp; <i>amari</i>.
+                        </div>
+                    </div>
+
+                    <!-- Slide 2: Pembagian Kata Sifat i & na -->
+                    <div id="slide-item-2" class="slide-content p-6 md:p-12 w-full h-full flex flex-col justify-between absolute inset-0 slide-transition opacity-0 pointer-events-none z-0">
+                        <div class="flex justify-between items-center text-xs text-slate-500">
+                            <span>Materi: Bahasa Jepang II pel 10.pptx</span>
+                            <span>Slide 2 / 11</span>
+                        </div>
+                        <div class="my-auto space-y-6">
+                            <h3 class="text-white font-outfit text-2xl md:text-3xl font-bold border-l-4 border-japanRed pl-3">Pembagian Kelas Kata Sifat (Keiyoushi)</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+                                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+                                    <h4 class="text-japanRed font-bold text-lg"><i class="fa-solid fa-italic"></i> Kata Sifat -i (い-形容詞)</h4>
+                                    <p class="text-xs text-slate-400">Mengakhiri kata sifat dengan huruf vokal "i" dalam bentuk standar.</p>
+                                    <div class="space-y-1.5 text-sm">
+                                        <div><span class="text-slate-500">Positif:</span> <span class="text-emerald-400 font-semibold japanese-font">Takai desu</span> (Mahal/Tinggi)</div>
+                                        <div><span class="text-slate-500">Negatif:</span> <span class="text-red-400 font-semibold japanese-font">Takakunai desu</span> (Tidak tinggi)</div>
+                                        <div><span class="text-slate-500">+ Benda:</span> <span class="text-indigo-400 font-semibold japanese-font">Takai kutsu</span> (Sepatu mahal)</div>
+                                    </div>
+                                </div>
+                                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+                                    <h4 class="text-blue-400 font-bold text-lg"><i class="fa-solid fa-n"></i> Kata Sifat -na (な-形容詞)</h4>
+                                    <p class="text-xs text-slate-400">Tidak berakhiran "i" secara gramatikal, membutuhkan partikel "na" saat memodifikasi kata benda.</p>
+                                    <div class="space-y-1.5 text-sm">
+                                        <div><span class="text-slate-500">Positif:</span> <span class="text-emerald-400 font-semibold japanese-font">Nigiyaka desu</span> (Ramai)</div>
+                                        <div><span class="text-slate-500">Negatif:</span> <span class="text-red-400 font-semibold japanese-font">Nigiyaka ja arimasen</span></div>
+                                        <div><span class="text-slate-500">+ Benda:</span> <span class="text-indigo-400 font-semibold japanese-font">Nigiyaka na machi</span> (Kota ramai)</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-red-950/40 p-3 rounded-lg border border-red-900/30 text-xs text-red-300">
+                            <strong>Pengecualian Penting:</strong> Kata sifat <span class="japanese-font font-bold">いい (ii - baik)</span> berubah bentuk negatifnya menjadi <span class="japanese-font font-bold text-white">よくないです (yokunai desu)</span>, bukan <i>iikunai</i>.
+                        </div>
+                    </div>
+
+                    <!-- Slide 3: Dou vs Donna & Konjungsi -->
+                    <div id="slide-item-3" class="slide-content p-6 md:p-12 w-full h-full flex flex-col justify-between absolute inset-0 slide-transition opacity-0 pointer-events-none z-0">
+                        <div class="flex justify-between items-center text-xs text-slate-500">
+                            <span>Materi: Bahasa Jepang II pel 10.pptx</span>
+                            <span>Slide 3 / 11</span>
+                        </div>
+                        <div class="my-auto space-y-5">
+                            <h3 class="text-white font-outfit text-2xl md:text-3xl font-bold border-l-4 border-japanRed pl-3">Tanya Keadaan &amp; Konjungsi</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 w-full">
+                                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2 text-sm">
+                                    <h4 class="text-white font-bold text-base"><i class="fa-solid fa-circle-question text-japanRed"></i> Dou vs Donna</h4>
+                                    <p class="text-xs text-slate-400 leading-relaxed">
+                                        <strong>Dou (Bagaimana):</strong> Menanyakan opini umum atau kesan pembicara.<br>
+                                        <span class="text-slate-400">Ex: </span><span class="text-white font-semibold japanese-font">Jakarta wa dou desu ka.</span>
+                                    </p>
+                                    <p class="text-xs text-slate-400 leading-relaxed mt-1">
+                                        <strong>Donna (Yang bagaimana):</strong> Diikuti kata benda. Menanyakan informasi spesifik karakter benda.<br>
+                                        <span class="text-slate-400">Ex: </span><span class="text-white font-semibold japanese-font">Donna hito desu ka.</span>
+                                    </p>
+                                </div>
+                                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2 text-sm">
+                                    <h4 class="text-white font-bold text-base"><i class="fa-solid fa-circle-nodes text-blue-400"></i> Konjungsi Ga vs Soshite</h4>
+                                    <p class="text-xs text-slate-400 leading-relaxed">
+                                        <strong>~ ga (Tetapi):</strong> Menghubungkan 2 klausa yang saling bertentangan.<br>
+                                        <span class="text-slate-400">Ex: </span><span class="text-white font-semibold japanese-font">Oishii desu ga, takai desu.</span>
+                                    </p>
+                                    <p class="text-xs text-slate-400 leading-relaxed mt-1">
+                                        <strong>Soshite (Dan):</strong> Menghubungkan hal yang setara/tidak bertentangan.<br>
+                                        <span class="text-slate-400">Ex: </span><span class="text-white font-semibold japanese-font">Nigiyaka desu. Soshite atsui desu.</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800 text-xs text-slate-400">
+                            <strong>Adverbia Penguat:</strong> Gunakan <span class="text-white font-bold">totemo</span> (sangat) + adj-positif, atau <span class="text-white font-bold">amari</span> (tidak begitu) + adj-negatif.
+                        </div>
+                    </div>
+
+                    <!-- Slide 4: Pelajaran 11 Intro -->
+                    <div id="slide-item-4" class="slide-content p-6 md:p-12 w-full h-full flex flex-col justify-between absolute inset-0 slide-transition opacity-0 pointer-events-none z-0">
+                        <div class="flex justify-between items-center text-xs text-slate-500">
+                            <span>Materi: Bahasa Jepang II Pelajaran 11.pptx</span>
+                            <span>Slide 4 / 11</span>
+                        </div>
+                        <div class="my-auto space-y-4">
+                            <span class="text-xs bg-indigo-950 text-indigo-300 font-bold px-2 py-0.5 rounded border border-indigo-900">Tata Bahasa &amp; Perasaan</span>
+                            <h3 class="text-indigo-400 font-outfit font-extrabold text-3xl md:text-5xl uppercase">だいじゅういっか (Pelajaran 11)</h3>
+                            <h4 class="text-xl md:text-2xl font-semibold text-white">Kesukaan, Kemampuan, Alasan &amp; Partikel "GA"</h4>
+                            <p class="text-slate-400 max-w-2xl leading-relaxed text-sm">
+                                Mengulas penggunaan penting partikel <span class="text-white font-bold">GA (が)</span> untuk menyatakan kesukaan, kemampuan, pemahaman, dan kepemilikan. Serta bagaimana merumuskan sebab-akibat dengan partikel <span class="text-white font-bold">kara (から)</span>.
+                            </p>
+                        </div>
+                        <div class="bg-slate-900 p-3 rounded-lg border border-slate-800 text-xs text-slate-400">
+                            <strong>Pokok Bahasan Utama:</strong> Objek + <i>ga suki / kirai / jouzu / heta / wakarimasu / arimasu</i>, Pola Kalimat Sebab-Akibat <i>(~ kara)</i>, Tanya Alasan <i>(Doushite ~ ka)</i>.
+                        </div>
+                    </div>
+
+                    <!-- Slide 5: Suki/Kirai & Jouzu/Heta -->
+                    <div id="slide-item-5" class="slide-content p-6 md:p-12 w-full h-full flex flex-col justify-between absolute inset-0 slide-transition opacity-0 pointer-events-none z-0">
+                        <div class="flex justify-between items-center text-xs text-slate-500">
+                            <span>Materi: Bahasa Jepang II Pelajaran 11.pptx</span>
+                            <span>Slide 5 / 11</span>
+                        </div>
+                        <div class="my-auto space-y-5">
+                            <h3 class="text-white font-outfit text-2xl md:text-3xl font-bold border-l-4 border-indigo-500 pl-3">Kesukaan &amp; Kemahiran</h3>
+                            <p class="text-xs text-slate-400 -mt-2">Dalam bahasa Indonesia, objek perasaan/kemampuan ditandai kata depan "pada/akan", namun dalam bahasa Jepang wajib memakai partikel <strong class="text-indigo-300">GA (が)</strong>.</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 w-full">
+                                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
+                                    <h4 class="text-indigo-400 font-bold text-sm border-b border-slate-800 pb-1.5"><i class="fa-solid fa-heart"></i> Kesukaan (Suki / Kirai)</h4>
+                                    <div class="space-y-2 text-xs md:text-sm">
+                                        <p class="leading-relaxed"><strong class="text-white font-medium">Suki desu (Suka):</strong><br><span class="text-emerald-400 font-semibold japanese-font">Ane wa Padang ryouri ga suki desu.</span></p>
+                                        <p class="leading-relaxed"><strong class="text-white font-medium">Kirai desu (Benci):</strong><br><span class="text-red-400 font-semibold japanese-font">Tomodachi wa banana ga kirai desu.</span></p>
+                                    </div>
+                                </div>
+                                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
+                                    <h4 class="text-indigo-400 font-bold text-sm border-b border-slate-800 pb-1.5"><i class="fa-solid fa-star"></i> Tingkat Kemahiran (Jouzu / Heta)</h4>
+                                    <div class="space-y-2 text-xs md:text-sm">
+                                        <p class="leading-relaxed"><strong class="text-white font-medium">Jouzu desu (Pandai):</strong><br><span class="text-emerald-400 font-semibold japanese-font">Chichi wa gitaa ga jouzu desu.</span></p>
+                                        <p class="leading-relaxed"><strong class="text-white font-medium">Heta desu (Kurang Pandai):</strong><br><span class="text-red-400 font-semibold japanese-font">Watashi wa eigo ga heta desu.</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-red-950/30 p-2.5 rounded-lg border border-red-900/20 text-xs text-red-300">
+                            <strong>Aturan Sopan Santun:</strong> Jangan gunakan kata <span class="font-bold text-white japanese-font">jouzu</span> untuk diri sendiri. Gunakan <span class="font-bold text-white japanese-font">tokui (mahir/paham bidang tertentu)</span> atau sebutkan kemampuan langsung tanpa sombong.
+                        </div>
+                    </div>
+
+                    <!-- Slide 6: Wakarimasu & Arimasu -->
+                    <div id="slide-item-6" class="slide-content p-6 md:p-12 w-full h-full flex flex-col justify-between absolute inset-0 slide-transition opacity-0 pointer-events-none z-0">
+                        <div class="flex justify-between items-center text-xs text-slate-500">
+                            <span>Materi: Bahasa Jepang II Pelajaran 11.pptx</span>
+                            <span>Slide 6 / 11</span>
+                        </div>
+                        <div class="my-auto space-y-4">
+                            <h3 class="text-white font-outfit text-2xl md:text-3xl font-bold border-l-4 border-indigo-500 pl-3">Pemahaman &amp; Kepemilikan (Wakarimasu &amp; Arimasu)</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full text-sm">
+                                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2">
+                                    <h4 class="text-indigo-400 font-bold"><i class="fa-solid fa-brain"></i> Wakarimasu (Paham/Mengerti)</h4>
+                                    <p class="text-xs text-slate-400">Menyatakan pemahaman intelektual atau penguasaan bahasa.</p>
+                                    <p class="text-emerald-400 font-semibold text-xs md:text-sm japanese-font mt-2">Watashi wa Furansugo ga wakarimasu.</p>
+                                    <p class="text-slate-500 text-xs">(Saya mengerti Bahasa Prancis.)</p>
+                                </div>
+                                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2">
+                                    <h4 class="text-indigo-400 font-bold"><i class="fa-solid fa-box-open"></i> Arimasu (Mempunyai/Memiliki)</h4>
+                                    <p class="text-xs text-slate-400">Menyatakan kepemilikan benda fisik konkrit, janji <i>(yakusoku)</i>, atau urusan <i>(youji)</i>.</p>
+                                    <p class="text-emerald-400 font-semibold text-xs md:text-sm japanese-font mt-2">Ani wa nihon no kamera ga arimasu.</p>
+                                    <p class="text-slate-500 text-xs">(Kakak laki-laki punya kamera Jepang.)</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800 text-xs text-slate-400">
+                            <strong>Struktur Hubungan:</strong> [Subjek] <span class="text-indigo-400">wa</span> [Objek] <span class="text-indigo-400">ga</span> wakarimasu / arimasu.
+                        </div>
+                    </div>
+
+                    <!-- Slide 7: Kara, Doushite, & Adverbia -->
+                    <div id="slide-item-7" class="slide-content p-6 md:p-12 w-full h-full flex flex-col justify-between absolute inset-0 slide-transition opacity-0 pointer-events-none z-0">
+                        <div class="flex justify-between items-center text-xs text-slate-500">
+                            <span>Materi: Bahasa Jepang II Pelajaran 11.pptx</span>
+                            <span>Slide 7 / 11</span>
+                        </div>
+                        <div class="my-auto space-y-5">
+                            <h3 class="text-white font-outfit text-2xl md:text-3xl font-bold border-l-4 border-indigo-500 pl-3">Sebab Akibat, Tanya Doushite &amp; Adverbia</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 w-full text-xs md:text-sm">
+                                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2">
+                                    <h4 class="text-white font-semibold"><i class="fa-solid fa-circle-exclamation text-yellow-500"></i> Pola Alasan: ~ kara (karena)</h4>
+                                    <p class="text-xs text-slate-400">Alasan diletakkan di anak kalimat pertama sebelum <strong>kara</strong>.</p>
+                                    <p class="text-indigo-300 font-semibold font-mono">Alasan + kara, Akibat.</p>
+                                    <p class="text-white font-semibold japanese-font mt-1">Okane ga arimasen kara, nani mo kaimasen.</p>
+                                </div>
+                                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2">
+                                    <h4 class="text-white font-semibold"><i class="fa-solid fa-list-ol text-emerald-400"></i> Adverbia Tingkat (Fushi)</h4>
+                                    <table class="w-full text-[10px] md:text-xs text-left">
+                                        <thead>
+                                            <tr class="border-b border-slate-800 text-slate-400"><th class="pb-1">Jenis</th><th class="pb-1">Kata Keterangan</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td class="py-1 text-emerald-400">Positif (+)</td><td>yoku (baik), totemo (sangat), daitai (sebagian besar)</td></tr>
+                                            <tr><td class="py-1 text-red-400">Negatif (-)</td><td>amari (tidak begitu), zenzen (sama sekali tidak)</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-indigo-950/30 p-2.5 rounded-lg border border-indigo-900/30 text-xs text-indigo-300">
+                            <strong>Tanya Alasan:</strong> <span class="font-bold font-mono">Doushite ~ ka</span> (Mengapa?). Jawabannya harus diakhiri <span class="font-bold">~ kara</span>.
+                        </div>
+                    </div>
+
+                    <!-- Slide 8: Pelajaran 12 Intro -->
+                    <div id="slide-item-8" class="slide-content p-6 md:p-12 w-full h-full flex flex-col justify-between absolute inset-0 slide-transition opacity-0 pointer-events-none z-0">
+                        <div class="flex justify-between items-center text-xs text-slate-500">
+                            <span>Materi: Bahasa Jepang II Pel Pel 12.pptx</span>
+                            <span>Slide 8 / 11</span>
+                        </div>
+                        <div class="my-auto space-y-4">
+                            <span class="text-xs bg-emerald-950 text-emerald-300 font-bold px-2 py-0.5 rounded border border-emerald-900">Keberadaan Makhluk &amp; Benda</span>
+                            <h3 class="text-emerald-400 font-outfit font-extrabold text-3xl md:text-5xl uppercase">だいいゅうにか (Pelajaran 12)</h3>
+                            <h4 class="text-xl md:text-2xl font-semibold text-white">Eksistensi Benda Mati &amp; Hidup (Arimasu vs Imasu)</h4>
+                            <p class="text-slate-400 max-w-2xl leading-relaxed text-sm">
+                                Menguasai penentuan verba keberadaan yang tepat berdasarkan sifat hidup/mati objek, menerangkan letak posisi spesifik koordinat tempat, dan menyebutkan daftar representatif menggunakan partikel <span class="text-emerald-400 font-bold">ya</span> dan <span class="text-emerald-400 font-bold">nado</span>.
+                            </p>
+                        </div>
+                        <div class="bg-slate-900 p-3 rounded-lg border border-slate-800 text-xs text-slate-400">
+                            <strong>Pokok Bahasan Utama:</strong> Verba <i>arimasu</i> &amp; <i>imasu</i>, Pola Letak Geografis <i>(ni arimasu/imasu)</i>, Penunjuk Posisi Relatif <i>(no ue, shita, naka, tonari, dsb.)</i>, Partikel Daftar Sebagian <i>(ya... nado)</i>.
+                        </div>
+                    </div>
+
+                    <!-- Slide 9: Arimasu vs Imasu -->
+                    <div id="slide-item-9" class="slide-content p-6 md:p-12 w-full h-full flex flex-col justify-between absolute inset-0 slide-transition opacity-0 pointer-events-none z-0">
+                        <div class="flex justify-between items-center text-xs text-slate-500">
+                            <span>Materi: Bahasa Jepang II Pel Pel 12.pptx</span>
+                            <span>Slide 9 / 11</span>
+                        </div>
+                        <div class="my-auto space-y-5">
+                            <h3 class="text-white font-outfit text-2xl md:text-3xl font-bold border-l-4 border-emerald-500 pl-3">Perbedaan Dasar: Arimasu vs Imasu</h3>
+                            <p class="text-xs text-slate-400 -mt-2">Pilih kata kerja bantu "ada" yang benar tergantung kemampuan bergerak atas kehendak sendiri.</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 w-full">
+                                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
+                                    <h4 class="text-emerald-400 font-bold text-sm border-b border-slate-800 pb-1.5"><i class="fa-solid fa-tree"></i> arimasu (Benda Mati / Tumbuhan)</h4>
+                                    <div class="space-y-1.5 text-xs md:text-sm">
+                                        <p class="text-slate-400 font-mono">Tempat ni Benda ga arimasu</p>
+                                        <p class="text-white font-semibold japanese-font mt-1">Tsukue no ue ni shashin ga arimasu.</p>
+                                        <p class="text-slate-500 text-xs">(Di atas meja ada foto.)</p>
+                                    </div>
+                                </div>
+                                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
+                                    <h4 class="text-emerald-400 font-bold text-sm border-b border-slate-800 pb-1.5"><i class="fa-solid fa-dog"></i> imasu (Manusia / Hewan)</h4>
+                                    <div class="space-y-1.5 text-xs md:text-sm">
+                                        <p class="text-slate-400 font-mono">Tempat ni Makhluk ga imasu</p>
+                                        <p class="text-white font-semibold japanese-font mt-1">Asoko ni Satou san ga imasu.</p>
+                                        <p class="text-slate-500 text-xs">(Di sana ada Bapak Satou.)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800 text-xs text-slate-400">
+                            <strong>Info Tambahan:</strong> Disneyland berada di Prefektur Chiba dibahasakan: <span class="japanese-font font-bold text-white">Toukyou Dizuniirando wa Chiba ken ni arimasu.</span> (Gunakan <i>arimasu</i> karena taman hiburan merupakan fasilitas fisik/statis).
+                        </div>
+                    </div>
+
+                    <!-- Slide 10: Posisi Spesifik & Tanya -->
+                    <div id="slide-item-10" class="slide-content p-6 md:p-12 w-full h-full flex flex-col justify-between absolute inset-0 slide-transition opacity-0 pointer-events-none z-0">
+                        <div class="flex justify-between items-center text-xs text-slate-500">
+                            <span>Materi: Bahasa Jepang II Pel Pel 12.pptx</span>
+                            <span>Slide 10 / 11</span>
+                        </div>
+                        <div class="my-auto space-y-4">
+                            <h3 class="text-white font-outfit text-2xl md:text-3xl font-bold border-l-4 border-emerald-500 pl-3">Menerangkan Posisi Spesifik &amp; Pola Tanya</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 w-full text-xs md:text-sm">
+                                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-1.5">
+                                    <h4 class="text-emerald-400 font-bold"><i class="fa-solid fa-map-pin"></i> Letak Kompleks: A no [Posisi] ni</h4>
+                                    <p class="text-xs text-slate-400">Menggabungkan lokasi koordinat ruang (ue, shita, naka, dsb.) menggunakan partikel 'no'.</p>
+                                    <p class="text-white font-semibold mt-1 japanese-font">Isu no shita ni kutsu ga arimasu.</p>
+                                    <p class="text-slate-500 text-xs">(Di bawah kursi ada sepatu.)</p>
+                                </div>
+                                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-1.5">
+                                    <h4 class="text-emerald-400 font-bold"><i class="fa-solid fa-question"></i> Tanya Keberadaan</h4>
+                                    <p class="text-xs text-slate-400">Menanyakan isi di suatu tempat.</p>
+                                    <p class="text-white font-medium">Benda/Hewan: <span class="font-semibold japanese-font text-indigo-300">nani ga arimasu/imasu ka</span></p>
+                                    <p class="text-white font-medium">Manusia: <span class="font-semibold japanese-font text-indigo-300">dare ga imasu ka</span></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-emerald-950/20 p-2.5 rounded-lg border border-emerald-900/30 text-xs text-emerald-300 flex justify-between items-center">
+                            <span>Topik Utama ke Depan (menggunakan WA):</span>
+                            <span class="japanese-font font-bold">Sakana wa ike no naka ni imasu.</span>
+                        </div>
+                    </div>
+
+                    <!-- Slide 11: Partikel "Ya" & "Nado" -->
+                    <div id="slide-item-11" class="slide-content p-6 md:p-12 w-full h-full flex flex-col justify-between absolute inset-0 slide-transition opacity-0 pointer-events-none z-0">
+                        <div class="flex justify-between items-center text-xs text-slate-500">
+                            <span>Materi: Bahasa Jepang II Pel Pel 12.pptx</span>
+                            <span>Slide 11 / 11</span>
+                        </div>
+                        <div class="my-auto space-y-4">
+                            <h3 class="text-white font-outfit text-2xl md:text-3xl font-bold border-l-4 border-emerald-500 pl-3">Penyebutan Terbatas: Partikel ya... nado</h3>
+                            <p class="text-xs text-slate-400">Digunakan ketika di suatu tempat ada banyak benda, tetapi Anda hanya ingin menyebutkan 2-3 contoh benda yang mewakili saja (masih ada benda lain yang tidak disebut).</p>
+                            
+                            <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+                                <div class="text-sm font-mono text-emerald-300">Tempat ni Benda A ya Benda B nado ga arimasu.</div>
+                                <div class="space-y-1 text-xs md:text-sm">
+                                    <p class="text-white font-semibold japanese-font">Reizouko no naka ni kudamono ya tamago nado ga arimasu.</p>
+                                    <p class="text-slate-400">(Di dalam lemari es ada buah-buahan, telur, dan lain-lain.)</p>
+                                </div>
+                                <div class="space-y-1 text-xs md:text-sm border-t border-slate-800/60 pt-2">
+                                    <p class="text-white font-semibold japanese-font">Tsukue no ue ni kaban ya hon nado ga arimasu.</p>
+                                    <p class="text-slate-400">(Di atas meja ada tas, buku, dan lain-lain.)</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-red-950/20 p-2.5 rounded-lg border border-red-900/30 text-xs text-center font-bold text-red-400">
+                            がんばってください！ Selesai. Selamat Mempersiapkan UAS Bahasa Jepang II!
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Slide Navigation Controls -->
+                <div class="flex justify-between items-center mt-6">
+                    <button onclick="prevSlide()" class="bg-slate-800 hover:bg-slate-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i> Sebelumnya
+                    </button>
+                    <div class="text-slate-400 text-sm font-medium">
+                        Slide <span id="current-slide-num" class="text-white font-bold">1</span> dari <span class="text-white">11</span>
+                    </div>
+                    <button onclick="nextSlide()" class="bg-japanRed hover:bg-red-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2">
+                        Berikutnya <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- TAB 2: INTERACTIVE PRACTICE (Simulasi Ujian)   -->
+        <!-- ============================================== -->
+        <div id="tab-simulasi" class="hidden space-y-6">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-slate-800 pb-5 mb-6 gap-4">
+                    <div>
+                        <span class="text-xs font-bold text-yellow-500 uppercase tracking-wider bg-yellow-950 px-2.5 py-1 rounded-md border border-yellow-900/40">Mode Ujian Mandiri</span>
+                        <h2 class="text-2xl font-outfit font-bold text-white mt-1">Lembar Latihan Soal &amp; Kuis Terpadu</h2>
+                        <p class="text-xs text-slate-400 mt-1">Silakan kerjakan soal di bawah ini. Anda bisa langsung memeriksa hasilnya di akhir halaman!</p>
+                    </div>
+                    <button onclick="resetQuiz()" class="text-slate-400 hover:text-white bg-slate-950 border border-slate-800 hover:border-slate-700 px-4 py-2 rounded-xl text-xs font-semibold transition-all">
+                        <i class="fa-solid fa-rotate-left"></i> Atur Ulang Semua Jawaban
+                    </button>
+                </div>
+
+                <!-- STUDENT INFO -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-950 p-4 rounded-xl border border-slate-800/60 mb-8 text-sm">
+                    <div>
+                        <label class="block text-xs text-slate-500 font-bold uppercase mb-1">Nama Mahasiswa</label>
+                        <input type="text" placeholder="Masukkan nama Anda..." class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white placeholder-slate-600 focus:outline-none focus:border-japanRed">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-500 font-bold uppercase mb-1">NRP / NIM</label>
+                        <input type="text" placeholder="Masukkan NRP Anda..." class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white placeholder-slate-600 focus:outline-none focus:border-japanRed">
+                    </div>
+                </div>
+
+                <!-- EXAM PAPERS -->
+                <div class="space-y-10">
+                    
+                    <!-- SECTION I: CONJUGATION -->
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-2 border-b border-slate-800 pb-2">
+                            <span class="bg-japanRed text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center">I</span>
+                            <h3 class="text-white font-outfit font-bold text-lg">Bentuk Perubahan Kata Sifat (Positif / Negatif)</h3>
+                        </div>
+                        <p class="text-xs text-slate-400">Lengkapi bagian rumpang di dalam tanda kurung dengan merujuk pada tata bahasa formal desu/ja arimasen.</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Q1 -->
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80 space-y-2 text-sm">
+                                <span class="text-[10px] text-japanRed font-bold uppercase">Soal 1 (Latihan 10)</span>
+                                <p class="text-slate-300">Kono ryouri wa oishii desu ka. Iie, ( <input type="text" id="q1-input" class="bg-slate-900 border border-slate-800 rounded px-2 py-0.5 text-white focus:outline-none text-center w-48 font-medium font-mono" placeholder="oishikunai desu"> ). Amari tabemasen.</p>
+                                <div id="feedback-q1" class="hidden text-xs mt-2 p-3 rounded-lg"></div>
+                            </div>
+                            <!-- Q2 -->
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80 space-y-2 text-sm">
+                                <span class="text-[10px] text-japanRed font-bold uppercase">Soal 2 (Latihan 10)</span>
+                                <p class="text-slate-300">Bandung wa shizuka na machi desu ka. Iie, ( <input type="text" id="q2-input" class="bg-slate-900 border border-slate-800 rounded px-2 py-0.5 text-white focus:outline-none text-center w-48 font-medium font-mono" placeholder="shizuka ja arimasen"> ). Totemo nigiyaka desu.</p>
+                                <div id="feedback-q2" class="hidden text-xs mt-2 p-3 rounded-lg"></div>
+                            </div>
+                            <!-- Q3 -->
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80 space-y-2 text-sm">
+                                <span class="text-[10px] text-japanRed font-bold uppercase">Soal 3 (Latihan 10)</span>
+                                <p class="text-slate-300">Nihongo no shiken wa muzukashii desu ka. Iie, ( <input type="text" id="q3-input" class="bg-slate-900 border border-slate-800 rounded px-2 py-0.5 text-white focus:outline-none text-center w-48 font-medium font-mono" placeholder="muzukashikunai desu"> ). Totemo kantan desu.</p>
+                                <div id="feedback-q3" class="hidden text-xs mt-2 p-3 rounded-lg"></div>
+                            </div>
+                            <!-- Q4 -->
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80 space-y-2 text-sm">
+                                <span class="text-[10px] text-japanRed font-bold uppercase">Soal 4 (Latihan 10)</span>
+                                <p class="text-slate-300">Kinou wa hima desu ka. Iie, ( <input type="text" id="q4-input" class="bg-slate-900 border border-slate-800 rounded px-2 py-0.5 text-white focus:outline-none text-center w-48 font-medium font-mono" placeholder="hima ja arimasen"> ). Isogashii desu.</p>
+                                <div id="feedback-q4" class="hidden text-xs mt-2 p-3 rounded-lg"></div>
+                            </div>
+                            <!-- Q5 -->
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80 space-y-2 text-sm">
+                                <span class="text-[10px] text-japanRed font-bold uppercase">Soal 5 (Latihan 10 - Pengecualian 'ii')</span>
+                                <p class="text-slate-300">Kono kamera wa ii desu ka. Iie, amari ( <input type="text" id="q5-input" class="bg-slate-900 border border-slate-800 rounded px-2 py-0.5 text-white focus:outline-none text-center w-48 font-medium font-mono" placeholder="yokunai desu"> ).</p>
+                                <div id="feedback-q5" class="hidden text-xs mt-2 p-3 rounded-lg"></div>
+                            </div>
+                            <!-- Q6 (From Quiz doc) -->
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80 space-y-2 text-sm">
+                                <span class="text-[10px] text-indigo-400 font-bold uppercase">Soal 6 (Kuis 2026: Negatif kata sifat -i)</span>
+                                <p class="text-slate-300">Anata no pasokon wa atarashii desu ka. Iie, ( <input type="text" id="q6-input" class="bg-slate-900 border border-slate-800 rounded px-2 py-0.5 text-white focus:outline-none text-center w-48 font-medium font-mono" placeholder="atarashikunai desu"> ). Furui desu.</p>
+                                <div id="feedback-q6" class="hidden text-xs mt-2 p-3 rounded-lg"></div>
+                            </div>
+                            <!-- Q7 (From Quiz doc) -->
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80 space-y-2 text-sm">
+                                <span class="text-[10px] text-indigo-400 font-bold uppercase">Soal 7 (Kuis 2026: Negatif amari + adj)</span>
+                                <p class="text-slate-300">Nihon wa ima atsui desu ka. Iie, amari ( <input type="text" id="q7-input" class="bg-slate-900 border border-slate-800 rounded px-2 py-0.5 text-white focus:outline-none text-center w-48 font-medium font-mono" placeholder="atsukunai desu"> ).</p>
+                                <div id="feedback-q7" class="hidden text-xs mt-2 p-3 rounded-lg"></div>
+                            </div>
+                            <!-- Q8 (From Quiz doc) -->
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80 space-y-2 text-sm">
+                                <span class="text-[10px] text-indigo-400 font-bold uppercase">Soal 8 (Kuis 2026: Negatif amari + adj-na)</span>
+                                <p class="text-slate-300">Ano sensei wa shinsetsu desu ka. Iie, amari ( <input type="text" id="q8-input" class="bg-slate-900 border border-slate-800 rounded px-2 py-0.5 text-white focus:outline-none text-center w-48 font-medium font-mono" placeholder="shinsetsu ja arimasen"> ).</p>
+                                <div id="feedback-q8" class="hidden text-xs mt-2 p-3 rounded-lg"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION II: SENTENCE UNSCRAMBLE -->
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-2 border-b border-slate-800 pb-2">
+                            <span class="bg-japanRed text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center">II</span>
+                            <h3 class="text-white font-outfit font-bold text-lg">Menyusun Kalimat Sempurna (Jumbled Words)</h3>
+                        </div>
+                        <p class="text-xs text-slate-400">Susunlah potongan kata acak di bawah ini menjadi sebuah kalimat utuh yang gramatikal dan diakhiri tanda titik (silakan salin tulisan romajinya dengan memperhatikan spasi standar!).</p>
+                        
+                        <div class="space-y-4">
+                            <!-- S1 -->
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80 space-y-3 text-sm">
+                                <span class="text-[10px] text-japanRed font-bold uppercase">Soal 1 (Latihan 11: Kemampuan / Pemahaman)</span>
+                                <p class="text-slate-400 font-mono">ga / wa / wakarimasu / daitai / watashi / kanji</p>
+                                <input type="text" id="s1-input" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-japanRed font-mono" placeholder="Watashi wa kanji ga daitai wakarimasu.">
+                                <div id="feedback-s1" class="hidden text-xs p-3 rounded-lg"></div>
+                            </div>
+                            <!-- S2 -->
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80 space-y-3 text-sm">
+                                <span class="text-[10px] text-japanRed font-bold uppercase">Soal 2 (Latihan 11: Sebab-Akibat / Alasan)</span>
+                                <p class="text-slate-400 font-mono">kara / nomimasen / osake / kirai / wa / desu</p>
+                                <input type="text" id="s2-input" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-japanRed font-mono" placeholder="Osake wa kirai desu kara, nomimasen.">
+                                <div id="feedback-s2" class="hidden text-xs p-3 rounded-lg"></div>
+                            </div>
+                            <!-- S3 -->
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80 space-y-3 text-sm">
+                                <span class="text-[10px] text-japanRed font-bold uppercase">Soal 3 (Latihan 12: Keberadaan / Lokasi)</span>
+                                <p class="text-slate-400 font-mono">no / kutsu / ni / isu / arimasu / shita / ga</p>
+                                <input type="text" id="s3-input" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-japanRed font-mono" placeholder="Isu no shita ni kutsu ga arimasu.">
+                                <div id="feedback-s3" class="hidden text-xs p-3 rounded-lg"></div>
+                            </div>
+                            <!-- S4 (From Quiz doc: Adjective modifier + but) -->
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80 space-y-3 text-sm">
+                                <span class="text-[10px] text-indigo-400 font-bold uppercase">Soal 4 (Kuis 2026: Konjungsi ga + Modifikasi KB)</span>
+                                <p class="text-slate-400 font-mono">nihon / takai / no / desu / kuruma / wa / ii / ga / desu</p>
+                                <input type="text" id="s4-input" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-japanRed font-mono" placeholder="Nihon no kuruma wa ii desu ga, takai desu.">
+                                <div id="feedback-s4" class="hidden text-xs p-3 rounded-lg"></div>
+                            </div>
+                            <!-- S5 (From Quiz doc: Location particle) -->
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80 space-y-3 text-sm">
+                                <span class="text-[10px] text-indigo-400 font-bold uppercase">Soal 5 (Kuis 2026: Partikel Tempat de + Waktu)</span>
+                                <p class="text-slate-400 font-mono">yuumei / resutoran / na / tabemashita / de / kino no ban</p>
+                                <input type="text" id="s5-input" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-japanRed font-mono" placeholder="Kino no ban yuumei na resutoran de tabemashita.">
+                                <div id="feedback-s5" class="hidden text-xs p-3 rounded-lg"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION III: TRANSLATION -->
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-2 border-b border-slate-800 pb-2">
+                            <span class="bg-japanRed text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center">III</span>
+                            <h3 class="text-white font-outfit font-bold text-lg">Terjemahan Indonesia ke Jepang</h3>
+                        </div>
+                        <p class="text-xs text-slate-400">Terjemahkan kalimat-kalimat di bawah ini ke dalam penulisan rōmaji yang tepat.</p>
+                        
+                        <div class="space-y-4">
+                            <!-- T1 -->
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80 space-y-2 text-sm">
+                                <span class="text-[10px] text-japanRed font-bold uppercase">Soal 1</span>
+                                <p class="text-white font-semibold">"Karena tidak ada waktu, saya tidak sarapan."</p>
+                                <input type="text" id="t1-input" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-japanRed font-mono" placeholder="Jikan ga arimasen kara, asa gohan o tabemasen.">
+                                <div id="feedback-t1" class="hidden text-xs p-3 rounded-lg"></div>
+                            </div>
+                            <!-- T2 -->
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80 space-y-2 text-sm">
+                                <span class="text-[10px] text-japanRed font-bold uppercase">Soal 2</span>
+                                <p class="text-white font-semibold">"Di taman ada anjing dan kucing."</p>
+                                <input type="text" id="t2-input" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-japanRed font-mono" placeholder="Kouen ni inu to neko ga imasu.">
+                                <div id="feedback-t2" class="hidden text-xs p-3 rounded-lg"></div>
+                            </div>
+                            <!-- T3 (From Quiz doc) -->
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80 space-y-2 text-sm">
+                                <span class="text-[10px] text-indigo-400 font-bold uppercase">Soal 3 (Kuis 2026)</span>
+                                <p class="text-white font-semibold">"Universitas Pasundan, universitas yang besar."</p>
+                                <input type="text" id="t3-input" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-japanRed font-mono" placeholder="Pasundan daigaku wa ookii daigaku desu.">
+                                <div id="feedback-t3" class="hidden text-xs p-3 rounded-lg"></div>
+                            </div>
+                            <!-- T4 (From Quiz doc) -->
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80 space-y-2 text-sm">
+                                <span class="text-[10px] text-indigo-400 font-bold uppercase">Soal 4 (Kuis 2026)</span>
+                                <p class="text-white font-semibold">"Karena tidak punya uang, tidak membeli apa-apa."</p>
+                                <input type="text" id="t4-input" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-japanRed font-mono" placeholder="Okane ga arimasen kara, nani mo kaimasen.">
+                                <div id="feedback-t4" class="hidden text-xs p-3 rounded-lg"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION IV: READING COMPREHENSION (DOKKAI) -->
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-2 border-b border-slate-800 pb-2">
+                            <span class="bg-japanRed text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center">IV</span>
+                            <h3 class="text-white font-outfit font-bold text-lg">Membaca Wacana (Dokkai)</h3>
+                        </div>
+                        <p class="text-xs text-slate-400">Bacalah dua wacana berikut, kemudian jawablah pertanyaan yang berhubungan dengan teks.</p>
+                        
+                        <!-- DOKKAI TEXT 1: Watashi no Heya -->
+                        <div class="bg-slate-950 border border-slate-800 rounded-xl p-5 space-y-3">
+                            <h4 class="text-yellow-500 font-bold text-sm uppercase">Teks 1: Watashi no Heya (Kamar Saya)</h4>
+                            <p class="text-slate-300 leading-relaxed text-sm italic japanese-font bg-slate-900/60 p-4 rounded-lg border border-slate-800/55">
+                                "Watashi no heya wa kirei na heya desu. Heya no naka ni tsukue ya beddo nado ga arimasu. Tsukue no ue ni pasokon to hon ga arimasu. Tsukue no shita ni hako ga arimasu. Hako no naka ni chiisai neko ga imasu. Neko wa totemo kawaii desu. Watashi wa neko ga daisuki desu. Heya no mado no chikaku ni hana ga arimasu. Hana wa kirei desu ga, amari takakunai desu."
+                            </p>
+                            
+                            <div class="space-y-4 pt-2">
+                                <div class="text-xs sm:text-sm space-y-1.5">
+                                    <p class="text-slate-400 font-semibold">1. Watashi no heya wa donna heya desu ka.</p>
+                                    <input type="text" id="d1-input" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-japanRed" placeholder="Kirei na heya desu.">
+                                    <div id="feedback-d1" class="hidden text-xs p-3 rounded-lg"></div>
+                                </div>
+                                <div class="text-xs sm:text-sm space-y-1.5">
+                                    <p class="text-slate-400 font-semibold">2. Tsukue no ue ni nani ga arimasu ka.</p>
+                                    <input type="text" id="d2-input" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-japanRed" placeholder="Pasokon to hon ga arimasu.">
+                                    <div id="feedback-d2" class="hidden text-xs p-3 rounded-lg"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- DOKKAI TEXT 2: Watashi no Uchi -->
+                        <div class="bg-slate-950 border border-slate-800 rounded-xl p-5 space-y-3 mt-6">
+                            <h4 class="text-indigo-400 font-bold text-sm uppercase">Teks 2: Watashi no Uchi (Rumah Saya - Kuis 2026)</h4>
+                            <p class="text-slate-300 leading-relaxed text-sm italic japanese-font bg-slate-900/60 p-4 rounded-lg border border-slate-800/55">
+                                "Watashi no atarashii uchi wa Shizuka na tokoro ni arimasu. Uchi no tonari ni kirei na kouen ga arimasu. Kouen no mae ni toshokan to kissaten ga arimasu. Watashi wa toshokan de hon o karimasu. Soshite, kouen de yomimasu. Tokidoki kissaten de yomimasu. Kissaten no koohii wa oishii desu. Uchi no chikaku ni yubinkyoku to Ginkou ga arimasu. Yubinkyoku to Ginkou no aida ni suupaa ga arimasu. Suupaa no naka ni hanaya ya oishii panya ga arimasu. Totemo benri desu."
+                            </p>
+                            
+                            <div class="space-y-4 pt-2">
+                                <div class="text-xs sm:text-sm space-y-1.5">
+                                    <p class="text-slate-400 font-semibold">1. Watashi no uchi wa doko ni arimasu ka.</p>
+                                    <input type="text" id="d3-input" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-japanRed" placeholder="Shizuka na tokoro ni arimasu.">
+                                    <div id="feedback-d3" class="hidden text-xs p-3 rounded-lg"></div>
+                                </div>
+                                <div class="text-xs sm:text-sm space-y-1.5">
+                                    <p class="text-slate-400 font-semibold">2. Suupaa wa doko ni arimasu ka.</p>
+                                    <input type="text" id="d4-input" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-japanRed" placeholder="Yubinkyoku to Ginkou no aida ni arimasu.">
+                                    <div id="feedback-d4" class="hidden text-xs p-3 rounded-lg"></div>
+                                </div>
+                                <div class="text-xs sm:text-sm space-y-1.5">
+                                    <p class="text-slate-400 font-semibold">3. Kouen no mae ni nani ga arimasu ka.</p>
+                                    <input type="text" id="d5-input" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-japanRed" placeholder="Toshokan to kissaten ga arimasu.">
+                                    <div id="feedback-d5" class="hidden text-xs p-3 rounded-lg"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- SUBMIT AND GRADE PANEL -->
+                <div class="mt-10 border-t border-slate-800 pt-8 flex flex-col items-center justify-center gap-4">
+                    <button onclick="gradeQuiz()" class="w-full sm:w-auto bg-japanRed hover:bg-red-700 text-white px-8 py-4 rounded-xl font-bold transition-all text-base shadow-lg shadow-red-950/30 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-square-check"></i> Periksa Jawaban Saya!
+                    </button>
+                    <!-- GRADE BOARD -->
+                    <div id="grade-board" class="hidden w-full bg-slate-950 border border-slate-800 p-6 rounded-2xl text-center space-y-2">
+                        <div class="text-xs text-slate-400 uppercase font-bold tracking-wider">Hasil Penilaian Mandiri</div>
+                        <div class="text-4xl font-outfit font-extrabold text-white"><span id="score-text" class="text-japanRed">0</span> / 20</div>
+                        <p id="grade-comment" class="text-sm text-slate-300"></p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- TAB 3: RINGKASAN ATURAN (Quick Reference)      -->
+        <!-- ============================================== -->
+        <div id="tab-referensi" class="hidden space-y-6">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+                <h2 class="text-2xl font-outfit font-bold text-white mb-2 border-b border-slate-800 pb-4">Cheat-Sheet Cepat: Formula &amp; Partikel UAS</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                    
+                    <!-- Adjective Conjugation Table -->
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-5 space-y-3">
+                        <h3 class="text-japanRed font-bold text-base flex items-center gap-2">
+                            <i class="fa-solid fa-tags"></i> Perubahan Negatif Kata Sifat
+                        </h3>
+                        <div class="overflow-x-auto text-xs sm:text-sm">
+                            <table class="w-full text-left">
+                                <thead>
+                                    <tr class="border-b border-slate-800 text-slate-400">
+                                        <th class="py-2">Tipe</th>
+                                        <th>Positif</th>
+                                        <th>Negatif</th>
+                                        <th>Contoh Kata</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b border-slate-900">
+                                        <td class="py-2 font-bold text-indigo-400">Adj -i</td>
+                                        <td class="japanese-font">~ i desu</td>
+                                        <td class="text-emerald-400 font-mono font-bold">~ kunai desu</td>
+                                        <td>oishii &rarr; oishikunai desu</td>
+                                    </tr>
+                                    <tr class="border-b border-slate-900">
+                                        <td class="py-2 font-bold text-indigo-400">Adj -na</td>
+                                        <td class="japanese-font">~ desu</td>
+                                        <td class="text-emerald-400 font-mono font-bold">~ ja arimasen</td>
+                                        <td>hima &rarr; hima ja arimasen</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 font-bold text-red-400">Pengecualian</td>
+                                        <td class="japanese-font">ii desu</td>
+                                        <td class="text-emerald-400 font-mono font-bold">yokunai desu</td>
+                                        <td>baik &rarr; tidak baik</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Existential Verbs Cheat Sheet -->
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-5 space-y-3">
+                        <h3 class="text-emerald-400 font-bold text-base flex items-center gap-2">
+                            <i class="fa-solid fa-arrows-spin"></i> Keberadaan: Arimasu vs Imasu
+                        </h3>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-300">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-cube text-slate-500 mt-1"></i>
+                                <div>
+                                    <strong>arimasu:</strong> Digunakan untuk benda mati (meja, komputer, foto) dan tanaman (bunga, pohon).
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-paw text-slate-500 mt-1"></i>
+                                <div>
+                                    <strong>imasu:</strong> Digunakan untuk makhluk hidup yang bisa berpindah tempat (manusia, kucing, ikan, burung).
+                                </div>
+                            </li>
+                            <li class="bg-slate-900 p-2.5 rounded border border-slate-800 text-xs font-mono">
+                                Formula Dasar: [Tempat] ni [Objek] ga arimasu / imasu.
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 border-t border-slate-900 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500 space-y-1">
+            <p>&copy; 2026 Pusat Pembelajaran Bahasa Jepang II. Semua hak cipta dilindungi.</p>
+            <p>Didesain secara khusus untuk latihan soal mandiri persiapan UAS (Referensi: Berkas Kuliah Pelajaran 10, 11, dan 12).</p>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE APP CONTROLLERS AND GRADING CORE LOGIC -->
+    <script>
+        // Tab State Switcher
+        function switchTab(tabId) {
+            const tabs = ['materi', 'simulasi', 'referensi'];
+            tabs.forEach(t => {
+                const tabEl = document.getElementById(`tab-${t}`);
+                const btnEl = document.getElementById(`btn-${t}`);
+                if (t === tabId) {
+                    tabEl.classList.remove('hidden');
+                    tabEl.classList.add('block');
+                    btnEl.className = "flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-300 bg-japanRed text-white";
+                } else {
+                    tabEl.classList.remove('block');
+                    tabEl.classList.add('hidden');
+                    btnEl.className = "flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-300 text-slate-400 hover:text-white";
+                }
+            });
+        }
+
+        // Slides Deck Mechanics
+        let currentSlide = 1;
+        const totalSlides = 11;
+
+        function updateSlideUI() {
+            for (let i = 1; i <= totalSlides; i++) {
+                const slide = document.getElementById(`slide-item-${i}`);
+                if (i === currentSlide) {
+                    slide.classList.remove('opacity-0', 'pointer-events-none', 'z-0');
+                    slide.classList.add('opacity-100', 'z-10');
+                } else {
+                    slide.classList.remove('opacity-100', 'z-10');
+                    slide.classList.add('opacity-0', 'pointer-events-none', 'z-0');
+                }
+            }
+            document.getElementById('current-slide-num').innerText = currentSlide;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+            } else {
+                currentSlide = 1; // loop to first
+            }
+            updateSlideUI();
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                currentSlide--;
+            } else {
+                currentSlide = totalSlides; // loop to last
+            }
+            updateSlideUI();
+        }
+
+        function jumpToSlide(num) {
+            currentSlide = num;
+            updateSlideUI();
+        }
+
+        // Quiz System Answer Checker
+        const answerKey = {
+            // Section I: Fill in blanks
+            'q1': {
+                correct: ['oishikunai desu', 'oishikunaidesu'],
+                explanation: 'Kata sifat oishii (-i keiyoushi) diubah bentuk negatifnya dengan membuang akhiran [i] diganti [kunai desu].'
+            },
+            'q2': {
+                correct: ['shizuka ja arimasen', 'shizuka dewa arimasen', 'shizukajaarimasen'],
+                explanation: 'Shizuka adalah kata sifat -na, sehingga bentuk negatifnya langsung ditambahkan ja arimasen.'
+            },
+            'q3': {
+                correct: ['muzukashikunai desu', 'muzukashikunaidesu'],
+                explanation: 'Muzukashii (-i keiyoushi) diubah bentuk negatifnya dengan membuang akhiran [i] diganti [kunai desu].'
+            },
+            'q4': {
+                correct: ['hima ja arimasen', 'hima dewa arimasen', 'himajaarimasen'],
+                explanation: 'Hima adalah kata sifat -na, negatifnya ditambahkan ja arimasen.'
+            },
+            'q5': {
+                correct: ['yokunai desu', 'yokunaidesu'],
+                explanation: 'Kata sifat "ii" (baik) adalah pengecualian. Bentuk negatifnya adalah "yokunai desu", bukan "iikunai".'
+            },
+            'q6': {
+                correct: ['atarashikunai desu', 'atarashikunaidesu'],
+                explanation: 'Atarashii (-i keiyoushi) negatifnya menjadi atarashikunai desu.'
+            },
+            'q7': {
+                correct: ['atsukunai desu', 'atsukunai', 'atsukunaidesu'],
+                explanation: 'Bentuk negatif dari atsui adalah atsukunai desu. Amari wajib diikuti bentuk negatif.'
+            },
+            'q8': {
+                correct: ['shinsetsu ja arimasen', 'shinsetsu dewa arimasen', 'shinsetsujaarimasen'],
+                explanation: 'Shinsetsu adalah kata sifat -na, negatifnya ditambahkan ja arimasen.'
+            },
+            
+            // Section II: Sentence Unscramble
+            's1': {
+                correct: ['watashi wa kanji ga daitai wakarimasu.', 'watashi wa kanji ga daitai wakarimasu'],
+                explanation: 'Artinya: "Saya sebagian besar mengerti kanji." Formula: [Subjek] wa [Objek] ga daitai wakarimasu.'
+            },
+            's2': {
+                correct: ['osake wa kirai desu kara, nomimasen.', 'osake wa kirai desu kara nomimasen.', 'osake wa kirai desu kara nomimasen'],
+                explanation: 'Artinya: "Karena benci minuman keras, saya tidak minum." Formula sebab-akibat [Alasan] desu kara, [Akibat].'
+            },
+            's3': {
+                correct: ['isu no shita ni kutsu ga arimasu.', 'isu no shita ni kutsu ga arimasu'],
+                explanation: 'Artinya: "Di bawah kursi ada sepatu." Formula: [Tempat] no [Posisi] ni [Benda] ga arimasu.'
+            },
+            's4': {
+                correct: ['nihon no kuruma wa ii desu ga, takai desu.', 'nihon no kuruma wa ii desu ga takai desu.', 'nihon no kuruma wa ii desu ga takai desu'],
+                explanation: 'Artinya: "Mobil buatan Jepang bagus tetapi mahal." Konjungsi [ga] menghubungkan klausa bertentangan.'
+            },
+            's5': {
+                correct: ['kino no ban yuumei na resutoran de tabemashita.', 'kinou no ban yuumei na resutoran de tabemashita.', 'kino no ban yuumei na resutoran de tabemashita'],
+                explanation: 'Artinya: "Kemarin malam saya makan di restoran terkenal." Partikel [de] untuk menyatakan melakukan aksi di suatu lokasi.'
+            },
+
+            // Section III: Translations
+            't1': {
+                correct: ['jikan ga arimasen kara, asa gohan o tabemasen.', 'jikan ga arimasen kara asa gohan o tabemasen.', 'jikan ga arimasen kara asa gohan o tabemasen'],
+                explanation: 'Jikan ga arimasen (tidak ada waktu) + kara (karena), asa gohan o tabemasen (tidak makan pagi).'
+            },
+            't2': {
+                correct: ['kouen ni inu to neko ga imasu.', 'kouen ni inu to neko ga imasu'],
+                explanation: 'Kouen ni (di taman) + inu to neko (anjing dan kucing) + ga imasu (ada - untuk hewan).'
+            },
+            't3': {
+                correct: ['pasundan daigaku wa ookii daigaku desu.', 'pasundan daigaku wa ookii daigaku desu'],
+                explanation: 'Modifikasi nomina: ookii (kata sifat -i) langsung digabung dengan kata benda daigaku.'
+            },
+            't4': {
+                correct: ['okane ga arimasen kara, nani mo kaimasen.', 'okane ga arimasen kara nani mo kaimasen.', 'okane ga arimasen kara nani mo kaimasen'],
+                explanation: 'Okane ga arimasen (tidak punya uang) + kara (karena), nani mo kaimasen (tidak beli apapun).'
+            },
+
+            // Section IV: Reading Comprehensions
+            'd1': {
+                correct: ['kirei na heya desu.', 'kirei na heya desu', 'kireina heya desu'],
+                explanation: 'Sesuai kalimat pertama wacana: "Watashi no heya wa kirei na heya desu."'
+            },
+            'd2': {
+                correct: ['pasokon to hon ga arimasu.', 'pasokon to hon ga arimasu'],
+                explanation: 'Sesuai kalimat ketiga wacana: "Tsukue no ue ni pasokon to hon ga arimasu."'
+            },
+            'd3': {
+                correct: ['shizuka na tokoro ni arimasu.', 'shizuka na tokoro ni arimasu', 'shizukana tokoro ni arimasu'],
+                explanation: 'Sesuai kalimat pertama wacana 2: "Watashi no atarashii uchi wa Shizuka na tokoro ni arimasu."'
+            },
+            'd4': {
+                correct: ['yubinkyoku to ginkou no aida ni arimasu.', 'yubinkyoku to ginkou no aida ni arimasu', 'yubinkyoku to ginkou no aida ni arimasu.'],
+                explanation: 'Sesuai kalimat ke-8 wacana 2: "Yubinkyoku to Ginkou no aida ni suupaa ga arimasu."'
+            },
+            'd5': {
+                correct: ['toshokan to kissaten ga arimasu.', 'toshokan to kissaten ga arimasu'],
+                explanation: 'Sesuai kalimat ketiga wacana 2: "Kouen no mae ni toshokan to kissaten ga arimasu."'
+            }
+        };
+
+        function resetQuiz() {
+            const inputs = document.querySelectorAll('input[type="text"]');
+            inputs.forEach(input => {
+                if (input.id.includes('-input')) {
+                    input.value = '';
+                }
+            });
+            const feedbacks = document.querySelectorAll('[id^="feedback-"]');
+            feedbacks.forEach(fb => {
+                fb.classList.add('hidden');
+                fb.innerHTML = '';
+            });
+            document.getElementById('grade-board').classList.add('hidden');
+        }
+
+        function gradeQuiz() {
+            let score = 0;
+            const keys = Object.keys(answerKey);
+
+            keys.forEach(key => {
+                const inputEl = document.getElementById(`${key}-input`);
+                const feedbackEl = document.getElementById(`feedback-${key}`);
+                
+                if (!inputEl) return;
+                
+                const userAnswer = inputEl.value.trim().toLowerCase().replace(/\s+/g, ' ');
+                const correctAnswers = answerKey[key].correct;
+                const isCorrect = correctAnswers.some(ans => userAnswer === ans.toLowerCase());
+
+                feedbackEl.classList.remove('hidden');
+                if (isCorrect) {
+                    score++;
+                    feedbackEl.className = "text-xs mt-2 p-3 rounded-lg bg-emerald-950/60 border border-emerald-900 text-emerald-300";
+                    feedbackEl.innerHTML = `<p class="font-bold flex items-center gap-1.5"><i class="fa-solid fa-circle-check"></i> Benar!</p><p class="mt-1">${answerKey[key].explanation}</p>`;
+                } else {
+                    feedbackEl.className = "text-xs mt-2 p-3 rounded-lg bg-red-950/60 border border-red-900 text-red-300";
+                    feedbackEl.innerHTML = `<p class="font-bold flex items-center gap-1.5"><i class="fa-solid fa-circle-xmark"></i> Kurang Tepat</p><p class="mt-1">Kunci Jawaban: <strong class="text-white font-mono">${answerKey[key].correct[0]}</strong></p><p class="mt-1 text-slate-400">${answerKey[key].explanation}</p>`;
+                }
+            });
+
+            // Display overall score board
+            const gradeBoard = document.getElementById('grade-board');
+            const scoreText = document.getElementById('score-text');
+            const comment = document.getElementById('grade-comment');
+
+            scoreText.innerText = score;
+            gradeBoard.classList.remove('hidden');
+
+            if (score === 20) {
+                comment.innerHTML = "Luar biasa! Nilai Sempurna! Anda siap 100% menghadapi UAS Bahasa Jepang II. <span class='text-emerald-400 font-bold'>Ganbatte!</span>";
+            } else if (score >= 15) {
+                comment.innerHTML = "Sangat Bagus! Pemahaman Anda sudah cukup kuat. Ulas kembali beberapa kesalahan kecil untuk meraih nilai A.";
+            } else if (score >= 10) {
+                comment.innerHTML = "Cukup Baik. Namun Anda masih perlu meneliti bagian perubahan negatif kata sifat atau susunan partikel lokasi.";
+            } else {
+                comment.innerHTML = "Butuh Belajar Lagi. Baca kembali presentasi materi di Tab 'Slide Materi' dan coba ulangi latihan kuis ini.";
+            }
+
+            // Scroll down directly to the score
+            gradeBoard.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
